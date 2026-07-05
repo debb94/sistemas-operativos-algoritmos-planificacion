@@ -8,7 +8,13 @@ DIR = os.path.dirname(__file__)
 def main():
     processes = read_file_process(os.path.join(DIR, "test"), "mlq001.txt")
 
-    scheduler = MLQ_Scheduler()
+    # Hago dinamica ejecucion de schedulers 
+    # 1 [RR(1), RR(3), SJF]
+    # 2 [RR(3), RR(5), Priority]
+    # 3 [RR(2), RR(3), STCF]
+    
+    implementation = 2
+    scheduler = MLQ_Scheduler(implementation)
 
     scheduler.execute(processes)
 

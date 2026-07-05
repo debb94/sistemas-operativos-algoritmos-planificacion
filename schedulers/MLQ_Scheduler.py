@@ -5,13 +5,25 @@ from schedulers.SJF import SJF
 from schedulers.STCF import STCF
 
 class MLQ_Scheduler:
-    def __init__(self):
-
-        self.schedulers = {
-            1: RoundRobin(3),
-            2: RoundRobin(5),
-            3: Priority()
-        }
+    def __init__(self, implementation):
+        if implementation == 1:
+            self.schedulers = {
+                1: RoundRobin(1),
+                2: RoundRobin(3),
+                3: SJF()
+            }
+        elif implementation == 2:
+            self.schedulers = {
+                1: RoundRobin(3),
+                2: RoundRobin(5),
+                3: Priority()
+            }
+        elif implementation == 3:
+            self.schedulers = {
+                1: RoundRobin(2),
+                2: RoundRobin(3),
+                3: STCF()
+            }
 
     def execute(self, processes):
 
